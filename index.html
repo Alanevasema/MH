@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دخول الطالب</title>
+  <style>
+    body {
+      margin: 0; background: #000; color: #fff;
+      font-family: sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, button {
+      display: block; margin: 10px auto; padding: 10px;
+      font-size: 18px; width: 90%; max-width: 400px;
+      border-radius: 8px; border: none;
+    }
+    button {
+      background: #f00; color: #fff; font-weight: bold;
+    }
+    .lesson {
+      margin: 10px; padding: 15px;
+      background: #111; border-radius: 8px;
+      font-size: 18px; text-align: center;
+      cursor: pointer;
+    }
+    #videoContainer {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000; z-index: 9999;
+      display: none;
+    }
+    #videoFrame {
+      width: 100%; height: 90%;
+      border: none;
+    }
+   #redOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: red;
+  z-index: 10000;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 50px;
+}
+    #backButton {
+      height: 10%; background: #222;
+      color: #fff; font-size: 20px;
+      text-align: center; line-height: 50px;
+      cursor: pointer;
+    }
+    #blackout {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000; z-index: 99999;
+      display: none;
+    }
+	.sectionTitle {
+  margin: 20px auto;
+  padding: 10px;
+  background: #ed1e07;
+  color: #fff;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+}
+  </style>
+</head>
+<body oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
+
+<div id="login">
+  <h2 style="text-align:center;">أدخل كود الطالب</h2>
+  <input type="text" id="code" placeholder="الكود" />
+  <button onclick="login()">دخول</button>
+</div>
+
+<div id="videos" style="display:none;">
+  <h2 id="studentName" style="text-align:center;"></h2>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الأول: عصبية1</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="sectionTitle">البحث الأول</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://drive.google.com/file/d/1OOgrxovUJw5cGGLCfawcho8_rV-Xobk1/preview')">الدرس الثاني: عصبية 2</div>
+  <div class="lesson" onclick="playVideo('https://heyzine.com/flip-book/6f0a7d5254.html')">الدرس الثاني: عصبية 2</div>
+</div>
+
+<div id="videoContainer">
+  <div id="redOverlay">المدرس محمد حسن</div>
+  <iframe id="videoFrame" allow="autoplay" allowfullscreen></iframe>
+  <div id="backButton" onclick="goBack()">⬅️ رجوع</div>
+</div>
+
+<div id="blackout"></div>
+
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbzgomEHbpd4nxG4CfXaHlrsOn94z1jPxA9oJtdXoSMuBWcJRvYBplh8XfGlM-SdWrJu/exec";
+
+  function getDeviceId() {
+    return btoa(navigator.userAgent + screen.width + screen.height);
+  }
+
+  function login() {
+    const code = document.getElementById("code").value.trim();
+    const device_id = getDeviceId();
+
+    fetch(`${scriptURL}?code=${encodeURIComponent(code)}&device_id=${device_id}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          alert(data.error);
+        } else {
+          document.getElementById("login").style.display = "none";
+          document.getElementById("videos").style.display = "block";
+          document.getElementById("studentName").innerText = "مرحبًا " + data.name;
+        }
+      })
+      .catch(() => alert("فشل الاتصال بالخادم"));
+  }
+
+  function playVideo(url) {
+    fetch("https://www.gstatic.com/generate_204", { method: "GET", mode: "no-cors" })
+      .then(() => {
+        document.getElementById("videoFrame").src = url;
+        document.getElementById("videoContainer").style.display = "block";
+      })
+      .catch(() => {
+        document.getElementById("blackout").style.display = "block";
+        document.getElementById("videoFrame").src = "https://example.com/fake";
+      });
+  }
+
+  function goBack() {
+    document.getElementById("videoFrame").src = "";
+    document.getElementById("videoContainer").style.display = "none";
+  }
+
+  Object.defineProperty(window, 'open', {
+    value: () => alert("ممنوع الوصول إلى الرابط مباشرة"),
+    writable: false
+  });
+
+  setInterval(() => {
+    fetch("https://www.gstatic.com/generate_204", { method: "GET", mode: "no-cors" })
+      .then(() => document.getElementById("blackout").style.display = "none")
+      .catch(() => document.getElementById("blackout").style.display = "block");
+  }, 1000);
+    // كشف الشبكة الوهمية أو انقطاع الاتصال
+  setInterval(() => {
+    if (!navigator.onLine) {
+      document.getElementById("blackout").style.display = "block";
+    } else {
+      document.getElementById("blackout").style.display = "none";
+    }
+  }, 3000);
+
+
+  // منع AppCreator من كشف الروابط
+  Object.defineProperty(window, 'open', {
+    value: () => alert("ممنوع الوصول إلى الرابط مباشرة"),
+    writable: false
+  });
+   // منع المحاكيات
+  if (navigator.userAgent.includes("Win") || navigator.userAgent.includes("Mac")) {
+    document.body.innerHTML = "<h1 style='color:red;text-align:center;'>لا يمكن تشغيل الصفحة على الكمبيوتر</h1>";
+  }
+</script>
+
+</body>
+</html>
